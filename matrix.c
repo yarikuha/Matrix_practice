@@ -20,6 +20,16 @@ void MatrixTranspose(float* matrixA, float* result)
     }
 }
 
+void MatrixAddition(float* matrixA, float* matrixB, float* result)
+{
+    int i;
+
+    for (i = 0; i < MATRIX_SIZE * MATRIX_SIZE; ++i)
+    {
+        result[i] = matrixA[i] + matrixB[i];
+    }
+}
+
 void MatrixDet3x3(float* matrixA, float* result)
 {
     float a = matrixA[0];
@@ -61,6 +71,7 @@ void MatrixAdjoint3x3(float* matrixA, float* result)
     result[7] = b*g - a*h;
     result[8] = a*e - b*d;
 }
+
 void MatrixInverse3x3(float* matrixA, float* result)
 {
     float det;

@@ -30,6 +30,16 @@ void MatrixAddition(float* matrixA, float* matrixB, float* result)
     }
 }
 
+void MatrixElementWiseMultiplication(float* matrixA, float* matrixB, float* result)
+{
+    int i;
+
+    for (i = 0; i < MATRIX_SIZE * MATRIX_SIZE; ++i)
+    {
+        result[i] = matrixA[i] * matrixB[i];
+    }
+}
+
 void MatrixDet3x3(float* matrixA, float* result)
 {
     float a = matrixA[0];

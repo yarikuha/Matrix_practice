@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include <math.h>
 
 /* matrix.h 沒有傳入維度，先以 3x3、row-major 排列為準；
    如需其他正方形尺寸，可在編譯時定義 MATRIX_SIZE。 */
@@ -59,4 +60,27 @@ void MatrixAdjoint3x3(float* matrixA, float* result)
     result[6] = d*h - e*g;
     result[7] = b*g - a*h;
     result[8] = a*e - b*d;
+}
+void MatrixInverse3x3(float* matrixA, float* result)
+{
+    float det;
+    float adj[9];
+
+    MatrixDet3x3(matrixA, &det);
+
+    if (det == 0.0f)
+    {
+        for (int i = 0; i < 9; i++)
+        {
+            result[i] = NAN;
+        }
+        return;
+    }
+
+    MatrixAdjoint3x3(matrixA, adj);
+
+    for (int i = 0; i < 9; i++)
+    {
+        result[i] = adj[i] / det;
+    }
 }
